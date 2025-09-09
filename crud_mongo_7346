@@ -1,0 +1,171 @@
+MongoDB shell version v3.6.8
+connecting to: mongodb://127.0.0.1:27017
+Implicit session: session { "id" : UUID("2a3b5f6d-57ee-49d8-aef0-591283acf81e") }
+MongoDB server version: 3.6.8
+Server has startup warnings: 
+2025-09-09T11:01:41.752+0530 I STORAGE  [initandlisten] 
+2025-09-09T11:01:41.752+0530 I STORAGE  [initandlisten] ** WARNING: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine
+2025-09-09T11:01:41.752+0530 I STORAGE  [initandlisten] **          See http://dochub.mongodb.org/core/prodnotes-filesystem
+2025-09-09T11:01:47.277+0530 I CONTROL  [initandlisten] 
+2025-09-09T11:01:47.277+0530 I CONTROL  [initandlisten] ** WARNING: Access control is not enabled for the database.
+2025-09-09T11:01:47.277+0530 I CONTROL  [initandlisten] **          Read and write access to data and configuration is unrestricted.
+2025-09-09T11:01:47.277+0530 I CONTROL  [initandlisten] 
+> use school
+switched to db school
+> 
+> db.students.insertOne({
+   name: "Gaurav Bora",
+   age: 22,
+   grade: "A",
+   subjects: ["Engineering Mathematics", "Basic Electronics"],
+   active: true
+ })
+{
+	"acknowledged" : true,
+	"insertedId" : ObjectId("68bfc85346339b2d849d82c2")
+}
+> 
+> db.students.insertMany([
+  {
+     name: "Sushant Sharma",
+     age: 20,
+     grade: "B",
+     subjects: ["Applied Physics", "Computer Programming"],
+     active: true
+   },
+   {
+     name: "Yakein Poonia",
+     age: 23,
+     grade: "C",
+     subjects: ["Digital Electronics", "Network Theory"],
+     active: false
+   },
+   {
+     name: "Rishabh Sharma",
+     age: 21,
+     grade: "A",
+     subjects: ["Thermodynamics", "Electrical Machines"],
+     active: true
+   }
+ ])
+{
+	"acknowledged" : true,
+	"insertedIds" : [
+		ObjectId("68bfc85346339b2d849d82c3"),
+		ObjectId("68bfc85346339b2d849d82c4"),
+		ObjectId("68bfc85346339b2d849d82c5")
+	]
+}
+> 
+> db.students.find()
+{ "_id" : ObjectId("68bfc85346339b2d849d82c2"), "name" : "Gaurav Bora", "age" : 22, "grade" : "A", "subjects" : [ "Engineering Mathematics", "Basic Electronics" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c3"), "name" : "Sushant Sharma", "age" : 20, "grade" : "B", "subjects" : [ "Applied Physics", "Computer Programming" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c4"), "name" : "Yakein Poonia", "age" : 23, "grade" : "C", "subjects" : [ "Digital Electronics", "Network Theory" ], "active" : false }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c5"), "name" : "Rishabh Sharma", "age" : 21, "grade" : "A", "subjects" : [ "Thermodynamics", "Electrical Machines" ], "active" : true }
+> 
+> db.students.findOne()
+{
+	"_id" : ObjectId("68bfc85346339b2d849d82c2"),
+	"name" : "Gaurav Bora",
+	"age" : 22,
+	"grade" : "A",
+	"subjects" : [
+		"Engineering Mathematics",
+		"Basic Electronics"
+	],
+	"active" : true
+}
+> 
+> db.students.find({ grade: "A" })
+{ "_id" : ObjectId("68bfc85346339b2d849d82c2"), "name" : "Gaurav Bora", "age" : 22, "grade" : "A", "subjects" : [ "Engineering Mathematics", "Basic Electronics" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c5"), "name" : "Rishabh Sharma", "age" : 21, "grade" : "A", "subjects" : [ "Thermodynamics", "Electrical Machines" ], "active" : true }
+> 
+> db.students.find({ age: { $gt: 21 } })
+{ "_id" : ObjectId("68bfc85346339b2d849d82c2"), "name" : "Gaurav Bora", "age" : 22, "grade" : "A", "subjects" : [ "Engineering Mathematics", "Basic Electronics" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c4"), "name" : "Yakein Poonia", "age" : 23, "grade" : "C", "subjects" : [ "Digital Electronics", "Network Theory" ], "active" : false }
+> 
+> db.students.find({ grade: { $in: ["A", "B"] } })
+{ "_id" : ObjectId("68bfc85346339b2d849d82c2"), "name" : "Gaurav Bora", "age" : 22, "grade" : "A", "subjects" : [ "Engineering Mathematics", "Basic Electronics" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c3"), "name" : "Sushant Sharma", "age" : 20, "grade" : "B", "subjects" : [ "Applied Physics", "Computer Programming" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c5"), "name" : "Rishabh Sharma", "age" : 21, "grade" : "A", "subjects" : [ "Thermodynamics", "Electrical Machines" ], "active" : true }
+> 
+> db.students.find({ $and: [ { active: true }, { age: { $gt: 20 } } ] })
+{ "_id" : ObjectId("68bfc85346339b2d849d82c2"), "name" : "Gaurav Bora", "age" : 22, "grade" : "A", "subjects" : [ "Engineering Mathematics", "Basic Electronics" ], "active" : true }
+{ "_id" : ObjectId("68bfc85346339b2d849d82c5"), "name" : "Rishabh Sharma", "age" : 21, "grade" : "A", "subjects" : [ "Thermodynamics", "Electrical Machines" ], "active" : true }
+> 
+> db.students.find({ active: { $not: { $eq: true } } })
+{ "_id" : ObjectId("68bfc85346339b2d849d82c4"), "name" : "Yakein Poonia", "age" : 23, "grade" : "C", "subjects" : [ "Digital Electronics", "Network Theory" ], "active" : false }
+> 
+> db.students.find({}, { name: 1, grade: 1, _id: 0 })
+{ "name" : "Gaurav Bora", "grade" : "A" }
+{ "name" : "Sushant Sharma", "grade" : "B" }
+{ "name" : "Yakein Poonia", "grade" : "C" }
+{ "name" : "Rishabh Sharma", "grade" : "A" }
+> 
+> db.students.updateOne(
+...   { name: "Sushant Sharma" },
+...   { $set: { grade: "A+" } }
+... )
+{ "acknowledged" : true, "matchedCount" : 1, "modifiedCount" : 1 }
+> 
+> db.students.updateMany(
+...   { grade: "C" },
+...   { $set: { grade: "B" } }
+... )
+{ "acknowledged" : true, "matchedCount" : 1, "modifiedCount" : 1 }
+> 
+> db.students.deleteOne({ name: "Yakein Poonia" })
+{ "acknowledged" : true, "deletedCount" : 1 }
+> 
+> db.students.deleteMany({ grade: "B" })
+{ "acknowledged" : true, "deletedCount" : 0 }
+> 
+> show dbs
+admin   0.000GB
+config  0.000GB
+local   0.000GB
+school  0.000GB
+> 
+> db
+school
+> 
+> show collections
+students
+> 
+> db.students.find().pretty()
+{
+	"_id" : ObjectId("68bfc85346339b2d849d82c2"),
+	"name" : "Gaurav Bora",
+	"age" : 22,
+	"grade" : "A",
+	"subjects" : [
+		"Engineering Mathematics",
+		"Basic Electronics"
+	],
+	"active" : true
+}
+{
+	"_id" : ObjectId("68bfc85346339b2d849d82c3"),
+	"name" : "Sushant Sharma",
+	"age" : 20,
+	"grade" : "A+",
+	"subjects" : [
+		"Applied Physics",
+		"Computer Programming"
+	],
+	"active" : true
+}
+{
+	"_id" : ObjectId("68bfc85346339b2d849d82c5"),
+	"name" : "Rishabh Sharma",
+	"age" : 21,
+	"grade" : "A",
+	"subjects" : [
+		"Thermodynamics",
+		"Electrical Machines"
+	],
+	"active" : true
+}
+> 
+
+
